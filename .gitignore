@@ -1,0 +1,186 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.yarn/install-state.gz
+
+# Next.js
+.next/
+out/
+build/
+.vercel
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+app.db
+app_database.db
+chat_history.db
+
+# Log files
+*.log
+logs/
+backend/logs/
+frontend-nextjs/logs/
+
+# Data directories (large files)
+data/
+backend/data/
+backend/data/backups/
+backend/data/uploads/
+backend/data/chroma_db/
+uploads/
+backend/uploads/
+outputs/
+backend/outputs/
+
+# Model files and large binaries
+*.bin
+*.model
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.pb
+
+# Sentence Transformers cache
+.sentence_transformers_cache/
+backend/.sentence_transformers_cache/
+
+# ChromaDB
+chroma_db/
+backend/data/chroma_db/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.csr
+docker/ssl/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Enterprise additions
+config/*.conf
+backend/database/migrations/versions/*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Coverage reports
+coverage/
+.nyc_output/
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# yarn v2
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
