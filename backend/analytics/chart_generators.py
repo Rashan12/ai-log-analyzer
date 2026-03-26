@@ -7,7 +7,7 @@ import json
 class AdvancedChartGenerator:
     
     
-    # to test the code review agent
+    # to test the code review agent_1
     def generate_error_heatmap_data(self, log_entries: List[Dict]) -> Dict[str, Any]:
         """Generate heat map data for error intensity by hour and day"""
         heatmap_data = []
