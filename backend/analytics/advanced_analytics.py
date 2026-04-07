@@ -11,6 +11,7 @@ import pandas as pd
 from scipy import stats
 import hashlib
 
+# for the PR review agent
 class AdvancedLogAnalytics:
     def __init__(self):
         self.vectorizer = TfidfVectorizer(max_features=100, stop_words='english')
