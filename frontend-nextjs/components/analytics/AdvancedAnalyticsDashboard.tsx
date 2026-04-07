@@ -185,6 +185,7 @@ const AdvancedAnalyticsDashboard: React.FC<AdvancedAnalyticsDashboardProps> = ({
          </div>
        )}
 
+       {/* test commet for the PR review agent */}
        {activeTab === 'patterns' && (
          <div className="space-y-6">
            {/* Error Clusters */}
