@@ -19,6 +19,15 @@ def run_command(command, shell=True):
         return False, "", "Command timed out"
     except Exception as e:
         return False, "", str(e)
+        def run_command(command, shell=True):
+    """Run a command and return the result"""
+    try:
+        result = subprocess.run(command, shell=shell, capture_output=True, text=True, timeout=30)
+        return result.returncode == 0, result.stdout, result.stderr
+    except subprocess.TimeoutExpired:
+        return False, "", "Command timed out"
+    except Exception as e:
+        return False, "", str(e)
 
 def check_ollama_installed():
     """Check if Ollama is installed"""
