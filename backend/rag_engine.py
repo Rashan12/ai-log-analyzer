@@ -54,6 +54,7 @@ class LocalRAGEngine:
         self.user_metadata = {}  # Store separate metadata per user
         
         # FIXED: Don't create async tasks during __init__ to avoid event loop issues
+        # Import enterprise database for PostgreSQL storage
         logger.info("[RAG] RAG Engine instance created - initialization deferred")
     
     async def initialize(self):
