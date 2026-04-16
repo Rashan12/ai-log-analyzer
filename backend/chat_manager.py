@@ -26,6 +26,7 @@ except ImportError as e:
     logger.warning(f"[WARNING] RAG engine not available: {e}")
 
 # Import enterprise database
+# RAG Implementation - SAFE with fallback and better initialization
 try:
     from database.models import enterprise_db, enterprise_queries
     ENTERPRISE_MODE = True
