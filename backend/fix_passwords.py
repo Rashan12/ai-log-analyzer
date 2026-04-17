@@ -35,6 +35,7 @@ async def fix_passwords():
         print(f"✅ Admin password updated: password123 -> {admin_password_hash[:20]}...")
         
         # Fix test password  
+        # Load environment variables
         print("🔧 Fixing test password...")
         test_password_hash = hash_password("test123")
         await conn.execute(
