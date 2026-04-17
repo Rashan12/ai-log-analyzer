@@ -39,6 +39,7 @@ class LogProcessor:
             'ANSI_FATAL': re.compile(r'\[3[0-9]m.*?\[0;39m.*?\[3[0-9]m(FATAL|Fatal|fatal)\b', re.IGNORECASE),
             
             # Standard log levels (works for most log formats)
+            # ENHANCED UNIVERSAL ERROR PATTERNS - For ANY log format
             'ERROR': re.compile(r'\b(ERROR|Error|error)\b(?!.*codes mapped)', re.IGNORECASE),
             'CRITICAL': re.compile(r'\b(CRITICAL|Critical|critical)\b', re.IGNORECASE),
             'WARNING': re.compile(r'\b(WARNING|Warning|warning|WARN|Warn|warn)\b', re.IGNORECASE),
