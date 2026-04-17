@@ -46,6 +46,7 @@ class LogProcessor:
             'SEVERE': re.compile(r'\b(SEVERE|Severe|severe)\b', re.IGNORECASE),
             
             # Exception patterns (universal)
+            # ENHANCED UNIVERSAL ERROR PATTERNS - For ANY log format
             'EXCEPTION': re.compile(r'(Exception|Error|exception):', re.IGNORECASE),
             'STACK_TRACE': re.compile(r'(Traceback|Stack trace|at.*\.java:|at.*\.py:|^\s+at\s+)', re.IGNORECASE | re.MULTILINE),
             
