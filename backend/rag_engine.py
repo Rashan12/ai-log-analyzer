@@ -36,6 +36,22 @@ try:
     logger.info("[RAG] PostgreSQL database available for RAG storage")
 except ImportError:
     DATABASE_AVAILABLE = False
+    try:
+    import faiss
+    FAISS_AVAILABLE = True
+    logger.info("[RAG] FAISS available for vector indexing")
+except ImportError:
+    FAISS_AVAILABLE = False
+    logger.warning("[RAG] FAISS not available - install with: pip install faiss-cpu")
+
+try:
+    from sentence_transformers import SentenceTransformer
+    SENTENCE_TRANSFORMERS_AVAILABLE = True
+    logger.info("[RAG] Sentence Transformers available for embeddings")
+except ImportError:
+    SENTENCE_TRANSFORMERS_AVAILABLE = False
+    logger.warning("[RAG] Sentence Transformers not available - install with: pip install sentence-transformers")
+
     logger.warning("[RAG] PostgreSQL not available, using in-memory storage")
 
 class LocalRAGEngine:
