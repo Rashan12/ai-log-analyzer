@@ -119,6 +119,40 @@ class LocalRAGEngine:
     @property
     def chunk_metadata(self):
         """Backward compatibility: return default user's metadata"""
+         # Load embedding model with better error handling
+            logger.info("[RAG] Loading embedding model all-MiniLM-L6-v2...")
+            
+            # Try with explicit cache directory to avoid permission issues
+            cache_folder = os.path.join(os.getcwd(), ".sentence_transformers_cache")
+            os.makedirs(cache_folder, exist_ok=True)
+            
+            self.embedding_model = SentenceTransformer(
+                'all-MiniLM-L6-v2',
+                cache_folder=cache_folder,
+                device='cpu'  # Force CPU to avoid CUDA issues
+            )
+            
+            # Test the model to ensure it works
+            test_embedding = self.embedding_model.encode(["test"])
+            if test_embedding is not None and len(test_embedding) > 0:
+                self.initialized = True
+                logger.info("[RAG] ✅ Successfully loaded embedding model: all-MiniLM-L6-v2")
+                
+                # Initialize database tables if PostgreSQL is available
+                if DATABASE_AVAILABLE:
+                    await self._initialize_database_tables()
+                    
+                return True
+            else:
+                logger.error("[RAG] ❌ Model loaded but test embedding failed")
+                return False
+                
+        except Exception as e:
+            logger.error(f"[RAG] ❌ Failed to initialize: {e}")
+            logger.error(f"[RAG] Error type: {type(e).__name__}")
+            self.embedding_model = None
+            self.initialized = False
+            return False
         return self.user_metadata.get("default", [])
 
     async def _initialize_database_tables(self):
