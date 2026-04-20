@@ -314,6 +314,60 @@ class LocalRAGEngine:
             logger.error(f"[RAG] ❌ Failed to build index: {e}")
             # Don't raise - continue without RAG
             if user_id in self.user_indices:
+             async def initialize(self):
+        """FIXED: Async initialization to avoid event loop conflicts"""
+        if self.initialized:
+            logger.info("[RAG] Already initialized, skipping")
+            return True
+            
+        try:
+            logger.info("[RAG] Starting async initialization...")
+            
+            if not SENTENCE_TRANSFORMERS_AVAILABLE:
+                logger.error("[RAG] ERROR: Sentence Transformers not available")
+                logger.info("[RAG] Please install with: pip install sentence-transformers")
+                return False
+            
+            if not FAISS_AVAILABLE:
+                logger.error("[RAG] ERROR: FAISS not available") 
+                logger.info("[RAG] Please install with: pip install faiss-cpu")
+                return False
+                
+            # Load embedding model with better error handling
+            logger.info("[RAG] Loading embedding model all-MiniLM-L6-v2...")
+            
+            # Try with explicit cache directory to avoid permission issues
+            cache_folder = os.path.join(os.getcwd(), ".sentence_transformers_cache")
+            os.makedirs(cache_folder, exist_ok=True)
+            
+            self.embedding_model = SentenceTransformer(
+                'all-MiniLM-L6-v2',
+                cache_folder=cache_folder,
+                device='cpu'  # Force CPU to avoid CUDA issues
+            )
+            
+            # Test the model to ensure it works
+            test_embedding = self.embedding_model.encode(["test"])
+            if test_embedding is not None and len(test_embedding) > 0:
+                self.initialized = True
+                logger.info("[RAG] ✅ Successfully loaded embedding model: all-MiniLM-L6-v2")
+                
+                # Initialize database tables if PostgreSQL is available
+                if DATABASE_AVAILABLE:
+                    await self._initialize_database_tables()
+                    
+                return True
+            else:
+                logger.error("[RAG] ❌ Model loaded but test embedding failed")
+                return False
+                
+        except Exception as e:
+            logger.error(f"[RAG] ❌ Failed to initialize: {e}")
+            logger.error(f"[RAG] Error type: {type(e).__name__}")
+            self.embedding_model = None
+            self.initialized = False
+            return False
+                
                 del self.user_indices[user_id]
             if user_id in self.user_metadata:
                 del self.user_metadata[user_id]
