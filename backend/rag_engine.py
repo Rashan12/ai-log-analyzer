@@ -259,6 +259,49 @@ class LocalRAGEngine:
     def create_embeddings(self, chunks: List[str]) -> np.ndarray:
         """Create embeddings for text chunks"""
         if not self.initialized or not self.embedding_model:
+             """Load existing RAG knowledge from PostgreSQL with user isolation"""
+        if not DATABASE_AVAILABLE or not self.database_initialized:
+            return
+            
+        try:
+            async with enterprise_db.get_connection() as conn:
+                # Get all knowledge entries grouped by user
+                rows = await conn.fetch('''
+                    SELECT user_id, chunk_text, embedding, metadata
+                    FROM rag_knowledge
+                    ORDER BY user_id, created_at DESC
+                    LIMIT 1000
+                ''')
+                
+                if rows:
+                    user_data = {}
+                    
+                    # Group data by user_id
+                    for row in rows:
+                        user_id = row['user_id']
+                        if user_id not in user_data:
+                            user_data[user_id] = {
+                                'chunks': [],
+                                'metadata': [],
+                                'embeddings': []
+                            }
+                        
+                        user_data[user_id]['chunks'].append(row['chunk_text'])
+                        user_data[user_id]['metadata'].append({
+                            'text': row['chunk_text'],
+                            'metadata': row['metadata'] or {}
+                        })
+                        
+                        # Deserialize embedding if available
+                        if row['embedding']:
+                            try:
+                                embedding = np.frombuffer(row['embedding'], dtype=np.float32)
+                                user_data[user_id]['embeddings'].append(embedding)
+                            except:
+                                # Re-create embedding if deserialization fails
+                                embedding = self.create_embeddings([row['chunk_text']])
+                                if len(embedding) > 0:
+                                    user_data[user_id]['embeddings'].append(embedding[0])
             logger.warning("[RAG] Engine not initialized, cannot create embeddings")
             return np.array([])
             
