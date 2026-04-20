@@ -547,6 +547,57 @@ class LocalRAGEngine:
                     {
                         'timestamp': row['created_at'].isoformat() if row['created_at'] else 'unknown',
                         'type': (row['metadata'] or {}).get('type', 'unknown'),
+                         """Save a single chunk to database with user isolation - FIXED CONSTRAINT"""
+        if not DATABASE_AVAILABLE or not self.database_initialized:
+            return
+            
+        try:
+            async with enterprise_db.get_connection() as conn:
+                # Create hash for unique constraint
+                chunk_hash = hashlib.md5(f"{chunk_text}{user_id}".encode()).hexdigest()
+                
+                embedding_bytes = embedding.astype('float32').tobytes()
+                
+                # FIXED: Use hash-based ON CONFLICT with the actual unique constraint
+                await conn.execute('''
+                    INSERT INTO rag_knowledge (user_id, chunk_text, chunk_hash, embedding, metadata)
+                    VALUES ($1, $2, $3, $4, $5)
+                    ON CONFLICT (user_id, chunk_hash) DO UPDATE SET
+                        chunk_text = EXCLUDED.chunk_text,
+                        embedding = EXCLUDED.embedding,
+                        metadata = EXCLUDED.metadata,
+                        updated_at = NOW()
+                ''', user_id, chunk_text, chunk_hash, embedding_bytes, json.dumps(metadata))
+                
+                logger.info(f"[RAG] ✅ Saved single chunk to database for user {user_id}")
+                
+        except Exception as e:
+            logger.warning(f"[RAG] ⚠️ Failed to save chunk to database for user {user_id}: {e}")
+    
+    def get_stats(self, user_id: str = None) -> Dict:
+        """Get RAG engine statistics with optional user isolation"""
+        if user_id:
+            # Get stats for specific user
+            user_chunks = len(self.user_metadata.get(user_id, []))
+            user_index_size = self.user_indices[user_id].ntotal if user_id in self.user_indices else 0
+            
+            return {
+                'rag_available': self.initialized,
+                'initialized': self.initialized,
+                'knowledge_chunks': user_chunks,
+                'chunks_count': user_chunks,
+                'index_size': user_index_size,
+                'dimension': self.dimension,
+                'model_name': 'all-MiniLM-L6-v2' if self.initialized else 'not_loaded',
+                'index_available': user_id in self.user_indices,
+                'database_available': DATABASE_AVAILABLE,
+                'database_initialized': self.database_initialized,
+                'faiss_available': FAISS_AVAILABLE,
+                'sentence_transformers_available': SENTENCE_TRANSFORMERS_AVAILABLE,
+                'user_id': user_id,
+                'message': 'RAG engine operational' if self.initialized else 'RAG engine not initialized'
+            }
+        else:
                         'question': (row['metadata'] or {}).get('user_question', '')[:50] + '...',
                         'confidence': (row['metadata'] or {}).get('confidence', 0.0),
                         'user_id': user_id
