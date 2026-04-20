@@ -268,6 +268,25 @@ class LocalRAGEngine:
                 chunks, 
                 show_progress_bar=False,
                 convert_to_numpy=True,
+                 Rebuild FAISS indices for each user
+                    for user_id, data in user_data.items():
+                        chunks = data['chunks']
+                        metadata_list = data['metadata']
+                        embeddings_list = data['embeddings']
+                        
+                        if chunks and embeddings_list:
+                            # Store user metadata
+                            self.user_metadata[user_id] = metadata_list
+                            
+                            if len(embeddings_list) > 0:
+                                embeddings_array = np.vstack(embeddings_list)
+                                
+                                # Create FAISS index for this user
+                                user_index = faiss.IndexFlatIP(self.dimension)
+                                faiss.normalize_L2(embeddings_array)
+                                user_index.add(embeddings_array.astype('float32'))
+                                
+                                self.user_indices[user_id] = user_index
                 normalize_embeddings=False  # We'll normalize manually
             )
             logger.info(f"[RAG] ✅ Successfully created embeddings with shape: {embeddings.shape}")
