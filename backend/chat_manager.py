@@ -41,6 +41,24 @@ class ChatManager:
         
         self.log_processor = LogProcessor()
         self.model_name = "llama3.1:8b"
+        # RAG Implementation - SAFE with fallback and better initialization
+try:
+    from rag_engine import LocalRAGEngine, rag_engine
+    RAG_AVAILABLE = True
+    logger.info("[SUCCESS] RAG engine imported successfully")
+except ImportError as e:
+    RAG_AVAILABLE = False
+    logger.warning(f"[WARNING] RAG engine not available: {e}")
+
+# Import enterprise database
+try:
+    from database.models import enterprise_db, enterprise_queries
+    ENTERPRISE_MODE = True
+    logger.info("[SUCCESS] Enterprise database imported in ChatManager")
+except ImportError:
+    ENTERPRISE_MODE = False
+    logger.warning("[WARNING] Enterprise database not available in ChatManager, using fallback mode")
+
         self.db_path = "data/chat_history.db"
         self.response_cache = {}  # Response caching
         self.processed_messages = set()  # Track processed messages to prevent duplicates
