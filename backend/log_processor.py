@@ -52,6 +52,30 @@ class LogProcessor:
             # Connection and network errors
             'CONNECTION_ERROR': re.compile(r'(ConnectionError|Connection.*Error|Connection.*Failed|ConnectException)', re.IGNORECASE),
             'TIMEOUT': re.compile(r'(timeout|timed out|TimeoutError|SocketTimeoutException)', re.IGNORECASE),
+            y:
+    from database.models import enterprise_db, enterprise_queries
+    ENTERPRISE_MODE = True
+    print("✅ Enterprise database imported successfully")
+except ImportError:
+    ENTERPRISE_MODE = False
+    print("⚠️ Enterprise database not available, using fallback mode")
+
+class LogProcessor:
+    def __init__(self):
+        # Ensure data directory exists
+        os.makedirs("data", exist_ok=True)
+        self.model_name = "llama3.1:8b"
+        
+        # Response cache for similar queries
+        self.response_cache = {}
+        
+        # ENHANCED UNIVERSAL ERROR PATTERNS - For ANY log format
+        self.error_patterns = {
+            # Your specific ANSI format: [30m2025-04-30 09:08:36,535[0;39m [34mERROR[0;39m
+            'ANSI_ERROR': re.compile(r'\[3[0-9]m.*?\[0;39m.*?\[3[0-9]m(ERROR|Error|error)\b', re.IGNORECASE),
+            'ANSI_CRITICAL': re.compile(r'\[3[0-9]m.*?\[0;39m.*?\[3[0-9]m(CRITICAL|Critical|critical)\b', re.IGNORECASE),
+            'ANSI_WARNING': re.compile(r'\[3[0-9]m.*?\[0;39m.*?\[3[0-9]m(WARNING|Warning|warning|WARN|Warn|warn)\b', re.IGNORECASE),
+            'ANSI_FATAL': re.compile(r'\[3[0-9]m.*?\[0;39m.*?\[3[0-9]m(FATAL|Fatal|fatal)\b', re.IGNORECASE),
             'NETWORK_ERROR': re.compile(r'(NetworkError|Network.*Error|UnknownHostException)', re.IGNORECASE),
             
             # Common Java/Python exceptions
