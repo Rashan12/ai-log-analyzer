@@ -4,6 +4,8 @@ import os
 from datetime import datetime, date
 from typing import Dict, List, Any, Optional, AsyncGenerator
 import ollama
+import html
+import logging
 import asyncio
 import hashlib
 from functools import lru_cache
