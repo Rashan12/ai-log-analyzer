@@ -25,7 +25,16 @@ except ImportError as e:
     RAG_AVAILABLE = False
     logger.warning(f"[WARNING] RAG engine not available: {e}")
 
-# Import enterprise database
+# Import enterprisem datetime import datetime, date
+from typing import Dict, List, Any, Optional, AsyncGenerator
+import ollama
+import asyncio
+import hashlib
+from functools import lru_cache
+import re
+import time
+import html
+import logging database
 try:
     from database.models import enterprise_db, enterprise_queries
     ENTERPRISE_MODE = True
