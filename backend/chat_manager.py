@@ -28,7 +28,22 @@ except ImportError as e:
 # Import enterprise database
 try:
     from database.models import enterprise_db, enterprise_queries
-    ENTERPRISE_MODE = True
+    ENTERPRISE_MODE = Truemport asyncio
+import hashlib
+from functools import lru_cache
+import re
+import time
+import html
+import logging
+
+logger = logging.getLogger(__name__)
+
+from log_processor import LogProcessor
+
+# RAG Implementation - SAFE with fallback and better initialization
+try:
+    from rag_engine import LocalRAGEngine, rag_engine
+    RAG_AVAILABLE = True
     logger.info("[SUCCESS] Enterprise database imported in ChatManager")
 except ImportError:
     ENTERPRISE_MODE = False
